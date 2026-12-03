@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CSOKT | Coalition of CSOs, Katsina</title>
+<meta name="description" content="Coalition of Civil Society Organisations in Katsina State. Over 200 community based organisations from all 34 LGAs, united for progress since 2014.">
+<link rel="icon" href="assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: civic, warm, sure of itself; a coalition that convenes people.
+   IDEA: the town hall circle from the coalition's own logo, 34 LGAs holding hands.
+   PICTURE: a live ring of 34 figures in the logo's colours around the state's count.
+   COLOUR and TYPE: bright white dominant, Nigerian green support, deep forest for weight, a lime accent; Archivo + Source Sans 3.
+   LAYOUT: white hero with a green disc, green zanko dividers, white and mint bands, green contact and forest footer. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1a12);--alt:light-dark(#eef8f2,#10241a);--ink:light-dark(#0f2a1c,#e6f3ea);--mute:light-dark(#4a6355,#a7c2b2);
+--indigo:#008751;--deep:#00593a;--sun:#b6e34a;--red:light-dark(#00874f,#7fd6a3);--line:light-dark(#d6eadf,#1f3d2c);--card:light-dark(#ffffff,#132b1f);--hero:light-dark(#ffffff,#0b1a12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,46px);font-weight:800;letter-spacing:-.01em}
+h3{font-size:20px;font-weight:700;line-height:1.2}
+p{margin:0 0 1em}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,7vw,104px) max(5vw,18px)}
+.lead{font-size:clamp(18px,1.6vw,21px);color:var(--mute);max-width:62ch}
+.kicker{display:inline-block;font-weight:700;font-size:15px;color:var(--red);margin-bottom:14px}
+
+/* nav */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);color:var(--ink);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:20px;padding:10px max(5vw,18px);max-width:1340px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 20px Archivo,sans-serif;margin-right:auto}
+.brand img{width:44px;height:44px;border-radius:50%;object-fit:contain;background:#fff;padding:3px;border:1px solid var(--line)}
+.brand small{display:block;font:600 12px "Source Sans 3",sans-serif;opacity:.75}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;font-size:15px;opacity:.9}
+.links a:hover{background:var(--alt);color:var(--indigo);opacity:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:16px;font-family:inherit}
+.btn.sun{background:var(--indigo);color:#fff}.btn.sun:hover{background:var(--deep)}
+.btn.ghost{border:2px solid var(--indigo);color:var(--indigo);background:none}
+.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+.menu{display:none;background:none;border:0;color:var(--ink);width:44px;height:44px;font-size:24px;cursor:pointer}
+
+/* hero */
+.hero{background:var(--hero);color:var(--ink);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(40px,6vw,88px) max(5vw,18px) clamp(56px,7vw,96px)}
+.hero h1{font-size:clamp(40px,5.6vw,72px);font-weight:800;letter-spacing:-.02em}
+.hero h1 span{color:var(--indigo)}
+.hero p{font-size:clamp(18px,1.6vw,21px);color:var(--mute);max-width:52ch;margin:22px 0 30px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.ring{position:relative;aspect-ratio:1;width:min(100%,560px);justify-self:center}
+.ring::before{content:"";position:absolute;inset:3%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#12a865,var(--indigo) 55%,var(--deep));box-shadow:0 30px 60px -30px rgba(0,89,58,.55)}
+.ring svg{position:relative;width:100%;height:100%}
+.spin{transform-origin:50% 50%;animation:spin 140s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}html{scroll-behavior:auto}}
+.ring .mid{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .mid b{font:800 clamp(64px,9vw,120px)/1 Archivo,sans-serif;color:#fff}
+.ring .mid span{font-weight:600;max-width:15ch;margin:6px auto 0;color:#e4f7ea}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+.stats div{padding:22px 0 30px}
+.stats b{display:block;font:800 clamp(28px,3vw,40px) Archivo,sans-serif;color:var(--indigo)}
+.stats span{color:var(--mute);font-size:15px}
+
+/* zanko pattern divider */
+.zanko{height:22px;background:
+ linear-gradient(135deg,#b6e34a 25%,transparent 25%) -11px 0/22px 22px,
+ linear-gradient(225deg,#b6e34a 25%,transparent 25%) -11px 0/22px 22px,
+ linear-gradient(315deg,#008751 25%,transparent 25%) 0 0/22px 22px,
+ linear-gradient(45deg,#008751 25%,#00593a 25%) 0 0/22px 22px}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.vm{display:grid;gap:16px}
+.vm div{background:var(--alt);border-left:4px solid var(--indigo);border-radius:18px;padding:26px 26px 22px}
+.vm h3{margin-bottom:8px;color:var(--indigo)}
+:root[data-theme=dark] .vm h3{color:#7fd6a3}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .vm h3{color:#7fd6a3}}
+.motto{font:800 26px Archivo,sans-serif}
+.obj{columns:2 300px;column-gap:40px;padding:0;margin:36px 0 0;list-style:none;counter-reset:o}
+.obj li{break-inside:avoid;padding:14px 0 14px 46px;position:relative;border-top:1px solid var(--line)}
+.obj li::before{counter-increment:o;content:counter(o);position:absolute;left:0;top:13px;width:32px;height:32px;border-radius:50%;background:var(--indigo);color:#fff;font:800 15px/32px Archivo,sans-serif;text-align:center}
+
+/* partnerships */
+.alt{background:var(--alt)}
+.aps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px;margin-top:40px}
+.ap{background:var(--card);border-radius:18px;padding:26px;border:1px solid var(--line);display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px}
+.ap svg{width:56px;height:56px}
+.ap h3{margin-bottom:4px}
+.ap em{font-style:normal;font-weight:700;font-size:14px;color:var(--red)}
+.ap p{margin:6px 0 0;color:var(--mute);font-size:16px}
+
+/* achievements */
+.wins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:40px;border-top:3px solid var(--indigo)}
+.wins div{padding:22px 22px 26px 0;border-bottom:1px solid var(--line)}
+.wins div:nth-child(3n+2),.wins div:nth-child(3n){padding-left:22px;border-left:1px solid var(--line)}
+.wins b{display:block;font:700 18px/1.3 Archivo,sans-serif;margin-bottom:6px}
+.wins p{margin:0;color:var(--mute);font-size:16px}
+
+/* team */
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:26px 20px;margin-top:40px}
+.p figure{margin:0}
+.ph{aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:var(--alt);position:relative}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.p:hover .ph img{transform:scale(1.04)}
+.ph .mono{position:absolute;inset:0;display:grid;place-content:center;background:var(--deep);color:#b6e34a;font:800 64px Archivo,sans-serif}
+.p h3{font-size:18px;margin-top:14px}
+.p span{color:var(--red);font-weight:700;font-size:15px}
+.chair{grid-column:span 2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:end;background:var(--indigo);color:#fff;border-radius:20px;padding:20px}
+.chair .ph{background:var(--deep)}
+.chair h3{font-size:24px}.chair span{color:#b6e34a}
+.chair p{opacity:.85;font-size:16px;margin:10px 0 0}
+
+/* members */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:36px 0 24px}
+.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px "Source Sans 3",sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.tabs button span{opacity:.65;margin-left:4px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none}
+.chips li{padding:9px 16px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:16px}
+.note{color:var(--mute);font-size:15px;margin-top:18px}
+
+/* contact */
+.contact{background:linear-gradient(160deg,#00874f,#00663f);color:#fff}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px)}
+.contact .lead{color:rgba(255,255,255,.8)}
+.cl{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:18px}
+.cl li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center}
+.cl i{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.14);display:grid;place-content:center;color:#fff;font-style:normal}
+.cl small{display:block;opacity:.65;font-size:14px}
+.cl a{text-decoration:none;font-weight:600;overflow-wrap:anywhere}
+form{background:#fff;color:#0f2a1c;border-radius:22px;padding:clamp(22px,3vw,36px);display:grid;gap:16px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,textarea,select{font:16px "Source Sans 3",sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid #cfe3d7;background:#f5fbf7;color:#0f2a1c;min-height:48px;width:100%}
+textarea{min-height:130px;resize:vertical}
+form .btn{background:var(--indigo);color:#fff;justify-self:start}
+#msg{font-size:15px;color:#1b6b3a;margin:0;min-height:1.4em}
+
+footer{background:#00402a;color:rgba(255,255,255,.78);padding:28px max(5vw,18px);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+footer b{color:#fff}
+
+@media(max-width:980px){.hero .wrap,.about,.cgrid{grid-template-columns:minmax(0,1fr)}.ring{width:min(86%,440px)}.wins{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.wins div:nth-child(n){padding-left:0;border-left:0;padding-right:16px}}
+@media(max-width:820px){.links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;padding:8px max(5vw,18px) 18px}.links.open{display:flex}.menu{display:block}.nav .btn{display:none}}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.wins,.row{grid-template-columns:minmax(0,1fr)}.chair{grid-column:auto;grid-template-columns:minmax(0,1fr)}.team{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}.chair{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header>
+ <nav class="nav" aria-label="Main">
+  <a class="brand" href="#top"><img src="assets/logo.jpg" alt="Coalition logo"><span>CSOKT<small>Coalition of CSOs, Katsina</small></span></a>
+  <div class="links" id="links">
+   <a href="#about">About</a><a href="#partnerships">Partnerships</a><a href="#impact">Impact</a><a href="#executives">Executives</a><a href="#members">Members</a><a href="#contact">Contact</a>
+  </div>
+  <a class="btn sun" href="#contact">Partner with us</a>
+  <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="links">&#9776;</button>
+ </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+ <div class="wrap">
+  <div>
+   <h1>Many voices.<br>One Katsina.<br><span>Unity for Progress.</span></h1>
+   <p>The Coalition of Civil Society Organisations in Katsina State brings together more than 200 community based organisations from every local government area, so that citizens are heard in how the state is planned, funded and governed.</p>
+   <div class="cta"><a class="btn sun" href="#about">Who we are</a><a class="btn ghost" href="#contact">Get in touch</a></div>
+  </div>
+  <div class="ring" aria-hidden="true">
+   <svg viewBox="0 0 400 400"><g class="spin" id="ring"></g></svg>
+   <div class="mid"><b>34</b><span>local government areas, standing together</span></div>
+  </div>
+ </div>
+ <div class="stats">
+  <div><b>2014</b><span>Founded in January</span></div>
+  <div><b>200+</b><span>Member CBOs</span></div>
+  <div><b>6</b><span>Advocacy partnerships</span></div>
+  <div><b>3</b><span>Senatorial zones reached</span></div>
+ </div>
+</section>
+<div class="zanko"></div>
+
+<section class="band" id="about">
+ <div class="wrap about">
+  <div>
+   <span class="kicker">About the coalition</span>
+   <h2>A bridge between citizens and government</h2>
+   <p class="lead" style="margin-top:20px">The Coalition was formed in January 2014 by community based organisations drawn from the 34 Local Government Areas of Katsina State. It exists to make the work of NGOs, CSOs and CBOs easier, and to build synergy between civil society and government at every level through a diplomatic, issue based approach.</p>
+   <p>Our members include grassroots CBOs, professional bodies, trade unions and media representatives. Together we research, mobilise and advocate for policies and programmes that put people first.</p>
+  </div>
+  <div class="vm">
+   <div><h3>Vision</h3><p>To harmonise the activities of civil society organisations in Katsina State for an improved people's voice towards a better society.</p></div>
+   <div><h3>Mission</h3><p>To undertake research, mobilise and advocate for better people oriented policies and programmes.</p></div>
+   <div><h3>Motto</h3><p class="motto">Unity for Progress</p></div>
+  </div>
+ </div>
+ <div class="wrap">
+  <h3 style="margin-top:56px;font-size:24px">What we set out to do</h3>
+  <ol class="obj" id="obj"></ol>
+ </div>
+</section>
+
+<section class="band alt" id="partnerships">
+ <div class="wrap">
+  <span class="kicker">How we are organised</span>
+  <h2>Six advocacy partnerships, one coalition</h2>
+  <p class="lead" style="margin-top:18px">Member organisations are grouped by thematic area. The Executive Committee is made up of the Chairman, the Secretary and one official from each advocacy partnership.</p>
+  <div class="aps" id="aps"></div>
+ </div>
+</section>
+
+<section class="band" id="impact">
+ <div class="wrap">
+  <span class="kicker">Activities and achievements</span>
+  <h2>Work that has shaped policy and lives</h2>
+  <div class="wins" id="wins"></div>
+ </div>
+</section>
+<div class="zanko"></div>
+
+<section class="band alt" id="executives">
+ <div class="wrap">
+  <span class="kicker">Leadership</span>
+  <h2>Our executives</h2>
+  <p class="lead" style="margin-top:18px">Elected from across the coalition's membership to steer its work and represent its members.</p>
+  <div class="team" id="team"></div>
+ </div>
+</section>
+
+<section class="band" id="members">
+ <div class="wrap">
+  <span class="kicker">Our network</span>
+  <h2>Members, partners and allies</h2>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <ul class="chips" id="chips"></ul>
+  <p class="note">A selection of member organisations. The coalition has members in all 34 LGAs of Katsina State.</p>
+ </div>
+</section>
+
+<section class="band contact" id="contact">
+ <div class="wrap cgrid">
+  <div>
+   <span class="kicker" style="color:#d6f5a0">Contact us</span>
+   <h2>Let's work together for Katsina</h2>
+   <p class="lead" style="margin-top:18px">Whether you are a CBO looking to join, a government agency, a development partner or the media, our door is open.</p>
+   <ul class="cl">
+    <li><i>&#9873;</i><div><small>Office</small>Off Sabon Titin Kwado, near Sha'aban Plaza, Katsina</div></li>
+    <li><i>&#9742;</i><div><small>Phone</small><a href="tel:+2348069614335">0806 961 4335</a></div></li>
+    <li><i>@</i><div><small>Email</small><a href="mailto:cocsok@gmail.com">cocsok@gmail.com</a></div></li>
+    <li><i>&#9998;</i><div><small>Blog</small><a href="https://coalitionofcsos.blogspot.com" target="_blank" rel="noopener">coalitionofcsos.blogspot.com</a></div></li>
+   </ul>
+  </div>
+  <form id="form" novalidate>
+   <div class="row">
+    <label>Full name<input id="f-name" required autocomplete="name"></label>
+    <label>Organisation<input id="f-org" autocomplete="organization"></label>
+   </div>
+   <div class="row">
+    <label>Email<input id="f-email" type="email" required autocomplete="email"></label>
+    <label>I am reaching out about
+     <select id="f-topic"><option>Joining the coalition</option><option>Partnership</option><option>Media enquiry</option><option>Government engagement</option><option>Other</option></select>
+    </label>
+   </div>
+   <label>Message<textarea id="f-text" required></textarea></label>
+   <button class="btn" type="submit">Send message</button>
+   <p id="msg" role="status"></p>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <span><b>Coalition of Civil Society Organisations in Katsina State</b> &middot; Unity for Progress</span>
+  <span>Member of NNNGO and CONCISON &middot; &copy; <span id="yr"></span> CSOKT</span>
+ </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ring of 34 people, colours from the coalition logo */
+const cols=['#e63b2e','#f2b705','#2f6fe0','#9b2335','#2fae66','#f06aa8','#8a4fd1','#35b6e8','#ff8a1f'];
+let g='';
+for(let i=0;i<34;i++){const a=i*360/34;
+ g+=`<g transform="rotate(${a} 200 200) translate(200 40) scale(.78)" fill="${cols[i%cols.length]}"><circle cy="-2" r="9"/><path d="M-8 9h16l3 30h-7l-4-18-4 18h-7z"/><path d="M-7 11l-15-18 5-4 14 15zM7 11l15-18-5-4-14 15z"/></g>`}
+$('#ring').innerHTML=g+'<circle cx="200" cy="200" r="118" fill="none" stroke="rgba(255,255,255,.35)" stroke-dasharray="2 8" stroke-width="2"/>';
+
+const obj=['Unite the CSOs operating in the state for better understanding and cooperation','Bridge the gap and address misconceptions between CSOs and society','Keep government informed of the needs and feelings of society','Inculcate and promote a culture of good governance and accountability','Promote understanding of and respect for the rule of law','Enlighten communities on their civic responsibilities and rights','Facilitate a culture of communal work and social development','Promote public participation in shaping government policies and programmes','Build community ownership and sustainability of public projects'];
+$('#obj').innerHTML=obj.map(o=>`<li>${esc(o)}</li>`).join('');
+
+const ic={
+budget:'<rect x="6" y="30" width="10" height="20" rx="2"/><rect x="23" y="18" width="10" height="32" rx="2"/><rect x="40" y="8" width="10" height="42" rx="2"/>',
+health:'<path d="M21 6h14v15h15v14H35v15H21V35H6V21h15z"/>',
+edu:'<path d="M28 8 4 20l24 12 24-12z"/><path d="M14 27v12c0 4 6 8 14 8s14-4 14-8V27l-14 7z"/>',
+gender:'<circle cx="18" cy="16" r="8"/><circle cx="40" cy="16" r="8"/><path d="M4 48c0-10 6-17 14-17s14 7 14 17zM26 48c0-10 6-17 14-17s14 7 14 17z"/>',
+biz:'<rect x="6" y="18" width="44" height="30" rx="4"/><path d="M20 18v-6a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v6h-5v-5h-6v5z"/>',
+peace:'<path d="M28 4 48 12v14c0 13-9 22-20 26C17 48 8 39 8 26V12z"/>'};
+const aps=[['budget','Katsina State Budget Awareness Initiative','KTBAI','Encourages citizens to take part in the state budget process, from town halls to tracking.'],
+['health','Katsina Health Network','KTHN','Advocates for improved health care delivery across the state.'],
+['edu','Partnership on the Development of Education','Education AP','Works for better access to and quality of education in Katsina.'],
+['gender','Gender and Social Inclusion','G&SI','Promotes gender mainstreaming and greater participation of persons with disabilities in public affairs.'],
+['biz','Business and Economic Environment Advocacy Partnership','BEEAP','Promotes economic activity by engaging young people in entrepreneurial skills programmes.'],
+['peace','Katsina Peace and Security Network','KAPSEN','Advances security through advocacy, capacity building and public awareness.']];
+$('#aps').innerHTML=aps.map(([k,n,s,d],i)=>`<article class="ap"><svg viewBox="0 0 56 56" fill="${['#008751','#00a35f','#00593a','#2fae66','#5aa832','#0b7a5c'][i]}" aria-hidden="true">${ic[k]}</svg><div><em>${esc(s)}</em><h3>${esc(n)}</h3><p>${esc(d)}</p></div></article>`).join('');
+
+const wins=[['Youth and women peace plans','Supported domestication of the Katsina State Youth, Peace and Security Action Plan, and, with Mercy Corps, development of the Women, Peace and Security Action Plan.'],
+['A CSO desk at the State Assembly','Our engagement with the Katsina State House of Assembly led to a dedicated CSOs Desk Officer for civil society matters.'],
+['Citizens in the budget','Support the Ministry of Budget and Economic Planning with annual town hall sensitisation that feeds community issues into the state budget.'],
+['Support for displaced persons','Provided psychosocial services, food items and medical outreach to IDPs, and advocated for their welfare.'],
+['Victims of banditry','Member of the State Council Committee for the welfare of widows and orphans of victims of banditry, and of the Commission of Inquiry on the Kankara and Bakori attacks.'],
+['Shaping state plans','Took part in developing the State Development Plan, MTEF and MTSS, and the Ministry of Health Biennial Operational Plan.'],
+['Seats on governing boards','Members of the governing boards of the Contributory Healthcare Management Agency and the State Fiscal Responsibility Commission.'],
+['Town halls in all 3 zones','Convened town hall meetings across the three senatorial zones on state and national issues, and regular radio and TV enlightenment.'],
+['Kwatarniya and regional ties','Publish Kwatarniya pamphlets on civic issues and work with civil society in Jigawa, Zamfara, Kaduna and Sokoto.']];
+$('#wins').innerHTML=wins.map(([t,d])=>`<div><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join('');
+
+const team=[['Fatima Sanda Kaita','Vice Chairman','fatima-sanda-kaita'],['Comrade Kabir Shehu Yandaki','Secretary','kabir-shehu-yandaki'],['Umar Ahmed Jibril','Assistant Secretary','umar-ahmad-jibril'],['Khadija Sulaiman Saulawa','Treasurer','khadija-sulaiman-saulawa'],['Abdulmalik B. Umar','Financial Secretary','abdulmalik-b-umar'],['Aminu Sani','Auditor','aminu-sani'],["Yahaya Sa'idu Lugga",'Organising Secretary','yahaya-saidu-lugga'],['Zaharaddeen Yakubu Musa','Welfare Secretary','zaharaddeen-yakubu-musa'],['Dahiru Gambo','Public Relations Officer','dahiru-gambo'],['Barr. Dikko Abbas','Legal Adviser','dikko-abbas']];
+$('#team').innerHTML=`<article class="p chair"><div class="ph"><div class="mono">AA</div></div><div><span>State Chairman</span><h3>AbdurRahman Abdullahi</h3><p>Leads the coalition and its engagement with government, partners and member organisations across the state.</p></div></article>`+
+team.map(([n,r,f])=>`<article class="p"><figure><div class="ph"><img src="assets/team/${f}.jpg" alt="${esc(n)}, ${esc(r)}" loading="lazy" width="720" height="900"></div><figcaption><h3>${esc(n)}</h3><span>${esc(r)}</span></figcaption></figure></article>`).join('');
+
+const groups={'Member CBOs':['Sustainable Development Initiative','Progress and Development Initiative',"Dutsin-Ma LG Peoples' Progressive Forum",'Good Governance Club','Godiya Education and Health Initiative','PADEAP','Muryar Talaka','Daurawa Development Group','YEF','Malumfashi Foundation','Queen Dijah Women and Children Awareness Initiative','Kansakali Development Association','Muqaddas Anas Foundation','NGM','RADNET','CSACEFA','SORIN','Youths in Action','Advocacy Nigeria','Women For Peace in Nigeria','Ethical Conduct Awareness Initiative','Zandam Area Development Association','Community Information and Awareness Initiative','Society for Education Advocacy and Research in Health','NEPWHAN','GDCPI','FRONDA','Societal Empowerment','Youths of Hope','Miyetti Allah','HESI','Global Promoters','DEYFO','Health Friends Association','Murna Foundation','FAHYE','Daura Ta Audu','Tsintsiya Development Association, Jikamshi','Dutsin-Ma Youths Parliament','Red Cross Society, Katsina','Katsina Traders Union','Foundation for Skills Acquisition, Kurfi','DanDaura Development Association, Abukur','Pinnacle, Katsina','Haske Youth Development Association, Mani','Kauyen Allah Ya Fi Development Association','Kugado Youth Development Association','Kankia Youth Development Focus','Bakori Progressive Science','Dandume Medicine Vendors Association','Kungiyar Cigaban Kasuwar Mata, Dandume',"Inuwar Al'ummar Kayauki",'Batagarawa Development Association','Tsanni Development Association','Karofi Cooperative Association','Multi-purpose Association, Karofi'],
+'Professional bodies':['Nigerian Bar Association','Colleges of Education Academic Staff Union','Academic Staff Union of Universities','Academic Staff Union of Polytechnics','Nigerian Medical Association','NIM, Katsina','National Association of Women Journalists','Federation of Muslim Women in Nigeria','CASSON'],
+'Media partners':['Leadership Newspaper','National Mirror','Blueprint Newspaper','AIT','Thisday Newspaper','Blueink News','Katsina Post','Vision FM','Alfijir FM','Companion FM','KTTV','Katsina State Radio','NTA Katsina'],
+'Development partners':['SAVI (DFID)','SPARC (DFID)','MNCH2','ENABLE 2 (DFID)','Save the Children International','UNICEF','UNDP','WANEP','Mercy Corps','Women Environmental Programme'],
+'Networks':['Nigeria Network of NGOs (NNNGO)','Conference of Northern Civil Society Networks (CONCISON)']};
+const keys=Object.keys(groups);
+const show=k=>{document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));$('#chips').innerHTML=groups[k].map(x=>`<li>${esc(x)}</li>`).join('')};
+$('#tabs').innerHTML=keys.map(k=>`<button role="tab" data-k="${esc(k)}">${esc(k)}<span>${groups[k].length}</span></button>`).join('');
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.k)});
+show(keys[0]);
+
+const menu=$('#menu'),links=$('#links');
+menu.addEventListener('click',()=>{const o=links.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+links.addEventListener('click',e=>{if(e.target.tagName==='A'){links.classList.remove('open');menu.setAttribute('aria-expanded',false)}});
+
+$('#form').addEventListener('submit',e=>{e.preventDefault();
+ const v=id=>$(id).value.trim(),m=$('#msg');
+ if(!v('#f-name')||!v('#f-email')||!v('#f-text')){m.style.color='#c8331e';m.textContent='Please fill in your name, email and message.';return}
+ const body=`${v('#f-text')}\n\n${v('#f-name')}${v('#f-org')?', '+v('#f-org'):''}\n${v('#f-email')}`;
+ location.href=`mailto:cocsok@gmail.com?subject=${encodeURIComponent('[Website] '+v('#f-topic'))}&body=${encodeURIComponent(body)}`;
+ m.style.color='#1b6b3a';m.textContent='Your email app should open with the message ready. If it does not, write to cocsok@gmail.com.'});
+$('#yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>

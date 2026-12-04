@@ -142,13 +142,50 @@ input,textarea,select{font:16px "Source Sans 3",sans-serif;padding:12px 14px;bor
 textarea{min-height:130px;resize:vertical}
 form .btn{background:var(--indigo);color:#fff;justify-self:start}
 #msg{font-size:15px;color:#1b6b3a;margin:0;min-height:1.4em}
+/* registration */
+.join{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(28px,5vw,72px);align-items:start}
+.steps{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start}
+.steps b{width:36px;height:36px;border-radius:50%;background:var(--indigo);color:#fff;display:grid;place-content:center;font-family:Archivo,sans-serif}
+.need{margin-top:24px;padding:18px 20px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:16px}
+.need p{margin:0 0 6px;font-weight:700}.need ul{margin:0;padding-left:20px;color:var(--mute)}
+#reg{box-shadow:0 30px 60px -40px rgba(0,89,58,.45);border:1px solid #d6eadf}
+#reg h3{font-size:22px}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:10px;min-width:0}
+legend{font-weight:600;font-size:15px;padding:0;margin-bottom:8px}
+.req{color:#c8331e}
+.hint{font-weight:400;color:#5b7366;font-size:14px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills label,.areas label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1.5px solid #cfe3d7;border-radius:12px;background:#f5fbf7;font-weight:600;cursor:pointer}
+.pills input,.areas input{width:18px;height:18px;min-height:0;padding:0;flex:none;accent-color:#008751;margin:0}
+.pills label:has(input:checked),.areas label:has(input:checked){border-color:#008751;background:#e3f5ea}
+.areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:8px}
+.areas label{font-weight:500;font-size:15px;line-height:1.25;padding:8px 12px}
+.areas label:has(input:disabled){opacity:.45;cursor:not-allowed}
+.count{font-size:14px;color:#5b7366}
+.drop{position:relative;display:grid;place-items:center;text-align:center;gap:6px;padding:24px;border:2px dashed #9fd2b4;border-radius:14px;background:#f5fbf7;cursor:pointer}
+.drop.over{background:#e3f5ea;border-color:#008751}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.drop b{color:#008751}
+.file{display:none;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:12px;background:#e3f5ea;font-weight:600;overflow-wrap:anywhere}
+.file button{background:none;border:0;color:#c8331e;font-weight:700;cursor:pointer;min-height:44px;font-family:inherit;font-size:15px}
+.err{color:#c8331e;font-size:14px;font-weight:600;min-height:0}
+.err:empty{display:none}
+[aria-invalid=true]{border-color:#c8331e!important}
+.bar{height:8px;border-radius:99px;background:#e3f5ea;overflow:hidden;display:none}.bar i{display:block;height:100%;width:0;background:#008751;transition:width .2s}
+.hp{position:absolute;left:-9999px}
+.done{display:none;text-align:center;padding:24px 8px}
+.done .tick{width:72px;height:72px;margin:0 auto 14px;border-radius:50%;background:#008751;color:#fff;display:grid;place-content:center;font-size:36px}
+.done code{display:inline-block;margin:10px 0 16px;padding:8px 14px;border-radius:10px;background:#eef8f2;font:700 18px Archivo,sans-serif;color:#00593a}
+@media(max-width:980px){.join{grid-template-columns:minmax(0,1fr)}}
+
 
 footer{background:#00402a;color:rgba(255,255,255,.78);padding:28px max(5vw,18px);font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
 footer b{color:#fff}
 
 @media(max-width:980px){.hero .wrap,.about,.cgrid{grid-template-columns:minmax(0,1fr)}.ring{width:min(86%,440px)}.wins{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.wins div:nth-child(n){padding-left:0;border-left:0;padding-right:16px}}
-@media(max-width:820px){.links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;padding:8px max(5vw,18px) 18px}.links.open{display:flex}.menu{display:block}.nav .btn{display:none}}
+@media(max-width:820px){.links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;padding:8px max(5vw,18px) 18px}.links.open{display:flex}.menu{display:block}.nav .btn{min-height:40px;padding:0 16px;font-size:15px}.brand small{display:none}}
 @media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.wins,.row{grid-template-columns:minmax(0,1fr)}.chair{grid-column:auto;grid-template-columns:minmax(0,1fr)}.team{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}.chair{grid-column:1/-1}}
 </style>
 </head>
@@ -159,7 +196,7 @@ footer b{color:#fff}
   <div class="links" id="links">
    <a href="#about">About</a><a href="#partnerships">Partnerships</a><a href="#impact">Impact</a><a href="#executives">Executives</a><a href="#members">Members</a><a href="#contact">Contact</a>
   </div>
-  <a class="btn sun" href="#contact">Partner with us</a>
+  <a class="btn sun" href="#join">Join us</a>
   <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="links">&#9776;</button>
  </nav>
 </header>
@@ -170,7 +207,7 @@ footer b{color:#fff}
   <div>
    <h1>Many voices.<br>One Katsina.<br><span>Unity for Progress.</span></h1>
    <p>The Coalition of Civil Society Organisations in Katsina State brings together more than 200 community based organisations from every local government area, so that citizens are heard in how the state is planned, funded and governed.</p>
-   <div class="cta"><a class="btn sun" href="#about">Who we are</a><a class="btn ghost" href="#contact">Get in touch</a></div>
+   <div class="cta"><a class="btn sun" href="#join">Join the coalition</a><a class="btn ghost" href="#about">Who we are</a></div>
   </div>
   <div class="ring" aria-hidden="true">
    <svg viewBox="0 0 400 400"><g class="spin" id="ring"></g></svg>
@@ -240,6 +277,72 @@ footer b{color:#fff}
   <div class="tabs" role="tablist" id="tabs"></div>
   <ul class="chips" id="chips"></ul>
   <p class="note">A selection of member organisations. The coalition has members in all 34 LGAs of Katsina State.</p>
+ </div>
+</section>
+
+<section class="band alt" id="join">
+ <div class="wrap join">
+  <div>
+   <span class="kicker">Membership</span>
+   <h2>Join the coalition</h2>
+   <p class="lead" style="margin-top:18px">Registered NGOs, CSOs and CBOs working in Katsina State are welcome to join. Fill in the form and the secretariat will review your application.</p>
+   <ol class="steps">
+    <li><b>1</b><div>Complete the form with your organisation's details.</div></li>
+    <li><b>2</b><div>Upload your registration certificate.</div></li>
+    <li><b>3</b><div>Keep your reference number. The secretariat will contact you after review.</div></li>
+   </ol>
+   <div class="need"><p>Have these ready</p><ul><li>Date and type of registration (CAC, State, LGA or other)</li><li>Leader's name and designation</li><li>Registration certificate as PDF, JPG or PNG, up to 5 MB</li></ul></div>
+  </div>
+  <form id="reg" novalidate>
+   <div id="regBody" style="display:grid;gap:18px">
+   <h3>Membership registration</h3>
+   <label><span>Name of organisation <span class="req">*</span></span><input id="r-org" name="organisation" required maxlength="200" autocomplete="organization"><span class="err" data-for="organisation"></span></label>
+   <div class="row">
+    <label><span>Date of registration <span class="req">*</span></span><input id="r-date" name="registrationDate" type="date" required><span class="err" data-for="registrationDate"></span></label>
+    <label><span>Contact phone number <span class="req">*</span></span><input id="r-phone" name="phone" type="tel" required maxlength="20" placeholder="0803 000 0000" autocomplete="tel"><span class="err" data-for="phone"></span></label>
+   </div>
+   <fieldset>
+    <legend>Registration type <span class="req">*</span></legend>
+    <div class="pills" id="r-type"></div>
+    <input id="r-type-other" name="registrationTypeOther" maxlength="120" placeholder="Please specify" hidden aria-label="Other registration type">
+    <span class="err" data-for="registrationType"></span><span class="err" data-for="registrationTypeOther"></span>
+   </fieldset>
+   <label><span>Office address <span class="req">*</span></span><textarea id="r-addr" name="officeAddress" required maxlength="400" style="min-height:90px"></textarea><span class="err" data-for="officeAddress"></span></label>
+   <fieldset>
+    <legend>Areas of operation <span class="req">*</span> <span class="hint">choose up to five</span></legend>
+    <div class="areas" id="r-areas"></div>
+    <span class="count" id="r-count">0 of 5 selected</span>
+    <input id="r-area-other" name="areaOther" maxlength="120" placeholder="Describe the other area" hidden aria-label="Other area of operation">
+    <span class="err" data-for="areas"></span><span class="err" data-for="areaOther"></span>
+   </fieldset>
+   <div class="row">
+    <label><span>Name of organisation leader <span class="req">*</span></span><input id="r-lname" name="leaderName" required maxlength="120"><span class="err" data-for="leaderName"></span></label>
+    <label><span>Designation of leader <span class="req">*</span></span><input id="r-ldes" name="leaderDesignation" required maxlength="120" placeholder="e.g. Executive Director"><span class="err" data-for="leaderDesignation"></span></label>
+   </div>
+   <div class="row">
+    <label><span>Contact person <span class="hint">if different from leader</span></span><input id="r-cname" name="contactName" maxlength="120" autocomplete="name"></label>
+    <label><span>Organisation email <span class="req">*</span></span><input id="r-email" name="email" type="email" required maxlength="160" autocomplete="email"><span class="err" data-for="email"></span></label>
+   </div>
+   <fieldset>
+    <legend>Does your organisation have a Board of Trustees? <span class="req">*</span></legend>
+    <div class="pills"><label><input type="radio" name="hasBoard" value="Yes">Yes</label><label><input type="radio" name="hasBoard" value="No">No</label></div>
+    <span class="err" data-for="hasBoard"></span>
+   </fieldset>
+   <fieldset>
+    <legend>Registration certificate <span class="req">*</span> <span class="hint">PDF, JPG or PNG, max 5 MB</span></legend>
+    <label class="drop" id="drop"><input id="r-file" type="file" accept="application/pdf,image/jpeg,image/png,image/webp"><span><b>Choose a file</b> or drag it here</span><span class="hint">Scan or photo of your certificate</span></label>
+    <div class="file" id="r-filebox"><span id="r-fname"></span><button type="button" id="r-fclear">Remove</button></div>
+    <span class="err" data-for="certificate"></span>
+   </fieldset>
+   <div class="pills"><label style="font-weight:500"><input type="checkbox" id="r-ok" name="confirm">I confirm the information provided is accurate.</label></div>
+   <span class="err" data-for="confirm"></span>
+   <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <div class="bar" id="r-bar"><i></i></div>
+   <button class="btn" type="submit" id="r-submit">Submit registration</button>
+   <p id="r-msg" role="status" class="err" style="min-height:0"></p>
+   </div>
+   <div class="done" id="r-done"><div class="tick">&#10003;</div><h3>Registration received</h3><p>Thank you. Your reference number is</p><code id="r-ref"></code><p>The coalition secretariat will review your application and contact you by phone or email. You can reach us on 0806 961 4335 or cocsok@gmail.com.</p><button class="btn" type="button" id="r-again">Register another organisation</button></div>
+  </form>
  </div>
 </section>
 
@@ -349,6 +452,58 @@ $('#form').addEventListener('submit',e=>{e.preventDefault();
  location.href=`mailto:cocsok@gmail.com?subject=${encodeURIComponent('[Website] '+v('#f-topic'))}&body=${encodeURIComponent(body)}`;
  m.style.color='#1b6b3a';m.textContent='Your email app should open with the message ready. If it does not, write to cocsok@gmail.com.'});
 $('#yr').textContent=new Date().getFullYear();
+/* membership registration */
+const REG_TYPES=['CAC','State','LGA','Others'];
+const AREAS=['Budget, governance and accountability','Health','Education','Gender and social inclusion','Women and children','Persons with disabilities','Youth development','Livelihoods and entrepreneurship','Agriculture and food security','Peace and security','Human rights and legal aid','Environment and climate','Water, sanitation and hygiene','Humanitarian and IDP support','Media and civic education','Other'];
+const MAXF=5*1024*1024,TYPES=['application/pdf','image/jpeg','image/png','image/webp'];
+$('#r-type').innerHTML=REG_TYPES.map(t=>`<label><input type="radio" name="registrationType" value="${t}">${t==='Others'?'Others':t}</label>`).join('');
+$('#r-areas').innerHTML=AREAS.map(a=>`<label><input type="checkbox" name="areas" value="${esc(a)}">${esc(a)}</label>`).join('');
+const pad=n=>String(n).padStart(2,'0'),td=new Date();$('#r-date').max=`${td.getFullYear()}-${pad(td.getMonth()+1)}-${pad(td.getDate())}`;
+const reg=$('#reg'),boxes=[...reg.querySelectorAll('input[name=areas]')];
+const syncAreas=()=>{const on=boxes.filter(b=>b.checked);boxes.forEach(b=>b.disabled=!b.checked&&on.length>=5);$('#r-count').textContent=`${on.length} of 5 selected`;$('#r-area-other').hidden=!on.some(b=>b.value==='Other')};
+reg.addEventListener('change',e=>{if(e.target.name==='areas')syncAreas();if(e.target.name==='registrationType')$('#r-type-other').hidden=e.target.value!=='Others'});
+reg.addEventListener('input',e=>{const n=e.target.name;if(!n)return;const f=reg.querySelector(`.err[data-for="${n}"]`);if(f)f.textContent='';reg.querySelectorAll(`[name="${n}"]`).forEach(x=>x.removeAttribute('aria-invalid'))});
+let file=null;
+const setFile=f=>{const er=reg.querySelector('.err[data-for=certificate]');er.textContent='';
+ if(f&&!TYPES.includes(f.type)){er.textContent='Use a PDF, JPG or PNG file.';f=null}
+ else if(f&&f.size>MAXF){er.textContent=`This file is ${(f.size/1048576).toFixed(1)} MB. The limit is 5 MB.`;f=null}
+ file=f;$('#r-file').value='';$('#drop').style.display=f?'none':'';$('#r-filebox').style.display=f?'flex':'none';if(f)$('#r-fname').textContent=`${f.name} (${(f.size/1048576).toFixed(2)} MB)`};
+$('#r-file').addEventListener('change',e=>setFile(e.target.files[0]||null));
+$('#r-fclear').addEventListener('click',()=>setFile(null));
+const drop=$('#drop');['dragover','dragenter'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',e=>setFile(e.dataTransfer.files[0]||null));
+const showErr=(fields)=>{let first=null;for(const[k,v]of Object.entries(fields)){const el=reg.querySelector(`.err[data-for="${k}"]`);if(el)el.textContent=v;reg.querySelectorAll(`[name="${k}"]:not([type=radio]):not([type=checkbox])`).forEach(x=>x.setAttribute('aria-invalid','true'));first=first||el}
+ if(first)first.closest('label,fieldset')?.scrollIntoView({behavior:'smooth',block:'center'})};
+const collect=()=>{const v=n=>(reg.querySelector(`[name="${n}"]`)?.value||'').trim(),c=n=>reg.querySelector(`[name="${n}"]:checked`)?.value||'';
+ return{organisation:v('organisation'),registrationDate:v('registrationDate'),registrationType:c('registrationType'),registrationTypeOther:v('registrationTypeOther'),officeAddress:v('officeAddress'),areas:boxes.filter(b=>b.checked).map(b=>b.value),areaOther:v('areaOther'),leaderName:v('leaderName'),leaderDesignation:v('leaderDesignation'),contactName:v('contactName'),phone:v('phone'),email:v('email'),hasBoard:c('hasBoard'),website:v('website')}};
+const check=d=>{const e={};if(!d.organisation)e.organisation='Enter the name of the organisation.';
+ if(!d.registrationDate)e.registrationDate='Enter the date of registration.';else if(d.registrationDate>$('#r-date').max)e.registrationDate='The date cannot be in the future.';
+ if(!d.registrationType)e.registrationType='Choose a registration type.';else if(d.registrationType==='Others'&&!d.registrationTypeOther)e.registrationTypeOther='Say how the organisation is registered.';
+ if(!d.officeAddress)e.officeAddress='Enter the office address.';
+ if(!d.areas.length)e.areas='Choose at least one area of operation.';else if(d.areas.includes('Other')&&!d.areaOther)e.areaOther='Describe the other area of operation.';
+ if(!d.leaderName)e.leaderName='Enter the name of the organisation leader.';if(!d.leaderDesignation)e.leaderDesignation="Enter the leader's designation.";
+ if(d.phone.replace(/\D/g,'').length<10)e.phone='Enter a valid phone number.';
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email))e.email='Enter a valid email address.';
+ if(!d.hasBoard)e.hasBoard='Choose Yes or No.';if(!file)e.certificate='Upload the registration certificate.';
+ if(!$('#r-ok').checked)e.confirm='Please confirm the information is accurate.';return e};
+const bar=$('#r-bar'),btn=$('#r-submit'),msg=$('#r-msg');
+reg.addEventListener('submit',async e=>{e.preventDefault();reg.querySelectorAll('.err').forEach(x=>x.textContent='');msg.textContent='';
+ const d=collect(),errs=check(d);if(Object.keys(errs).length)return showErr(errs);
+ btn.disabled=true;btn.textContent='Uploading certificate...';bar.style.display='block';bar.firstChild.style.width='0';
+ try{
+  const{upload}=await import('./assets/js/blob-upload.js');
+  const safe=file.name.toLowerCase().replace(/[^a-z0-9.]+/g,'-').replace(/^-+|-+$/g,'').slice(-80)||'certificate';
+  const up=await upload(`certificates/${safe}`,file,{access:'private',handleUploadUrl:'/api/upload',contentType:file.type,onUploadProgress:p=>{bar.firstChild.style.width=p.percentage+'%'}});
+  btn.textContent='Saving registration...';
+  const r=await fetch('/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...d,certificatePath:up.pathname,certificateName:file.name})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok){if(j.fields)showErr(j.fields);throw new Error(j.error||'Something went wrong. Please try again.')}
+  $('#r-ref').textContent=j.reference;$('#regBody').style.display='none';$('#r-done').style.display='block';reg.scrollIntoView({behavior:'smooth',block:'start'});
+ }catch(err){msg.textContent=(err&&err.message&&!/fetch|import/i.test(err.message))?err.message:'We could not submit your registration. Check your connection and try again, or contact us on 0806 961 4335.'}
+ finally{btn.disabled=false;btn.textContent='Submit registration';bar.style.display='none'}});
+$('#r-again').addEventListener('click',()=>{reg.reset();setFile(null);syncAreas();$('#r-type-other').hidden=true;$('#r-done').style.display='none';$('#regBody').style.display='grid'});
+
 }
 </script>
 </body>
